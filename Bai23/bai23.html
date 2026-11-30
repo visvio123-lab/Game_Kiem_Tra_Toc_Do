@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 23 - Game kiểm tra tốc độ phản xạ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="top-nav" aria-label="Menu điều hướng">
+    <a href="../index.html">Trang chủ</a>
+    <a href="../Bai23/bai23.html" class="active">Bài tập 23</a>
+    <a href="../Bai23a/bai23a.html">Bài tập 23a</a>
+    <a href="../Bai26/bai26.html">Bài tập 23b (26)</a>
+    <a href="../huongdan.html">Hướng dẫn</a>
+  </nav>
+
+  <main class="game-container">
+    <header class="game-header">
+      <h1>Game Kiểm Tra Tốc Độ Phản Xạ</h1>
+      <p class="subtitle">Click thật nhanh vào mục tiêu tròn trước khi nó đổi vị trí!</p>
+    </header>
+
+    <section class="hud" aria-label="Thông tin trò chơi">
+      <div class="stat-card">
+        <span class="stat-label">Điểm số</span>
+        <span id="score" class="stat-value">0</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Thời gian</span>
+        <span id="timer" class="stat-value">30s</span>
+      </div>
+
+      <button id="start-btn" class="btn-start" type="button">
+        Bắt đầu trò chơi
+      </button>
+    </section>
+
+    <section id="arena" aria-label="Khu vực chơi">
+      <div id="overlay" class="arena-overlay">
+        <div class="overlay-content">
+          <h2 id="overlay-title">Sẵn sàng thử thách?</h2>
+          <p id="overlay-message">
+            Bạn có <strong>30 giây</strong>. Mục tiêu sẽ đổi vị trí mỗi <strong>1 giây</strong> hoặc ngay khi bạn click trúng.
+          </p>
+          <p id="final-score-box" class="final-score hidden">
+            Tổng điểm đạt được: <span id="final-score">0</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

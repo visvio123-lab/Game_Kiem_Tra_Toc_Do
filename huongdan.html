@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng dẫn &amp; Mô tả Trò chơi - SpeedClick Lab</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <nav class="site-nav" aria-label="Menu chính">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">SpeedClick Lab</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="Bai23/bai23.html">Bài tập 23</a></li>
+        <li><a href="Bai23a/bai23a.html">Bài tập 23a</a></li>
+        <li><a href="Bai26/bai26.html">Bài tập 23b (26)</a></li>
+        <li><a href="huongdan.html" class="active">Hướng dẫn &amp; Mô tả</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    <section class="doc-card">
+      <h2>1. Mô tả trò chơi</h2>
+      <p>
+        <strong>Game Kiểm Tra Tốc Độ Phản Xạ Click Chuột</strong> là trò chơi rèn luyện khả năng
+        quan sát và tốc độ thao tác chuột trong khung chơi <code>#arena</code> kích thước
+        <code>600px × 400px</code>. Khi trò chơi bắt đầu, một mục tiêu hình tròn sẽ xuất hiện
+        ngẫu nhiên trong khu vực chơi và tự động đổi vị trí theo chu kỳ thời gian.
+      </p>
+      <ul>
+        <li><strong>Bài tập 23:</strong> Phiên bản cơ bản với thời gian cố định 30 giây, mục tiêu đổi vị trí mỗi 1 giây.</li>
+        <li><strong>Bài tập 23a:</strong> Bổ sung nút đổi màu nền ngẫu nhiên, nút hiển thị mã sinh viên và ô nhập thời gian đếm ngược tùy chọn.</li>
+        <li><strong>Bài tập 23b (Bài 26):</strong> Nâng cấp thành 3 Levels với tốc độ tăng dần, tự động chuyển Level khi vượt 2/3 điểm max và lưu bảng xếp hạng Top 5 người chơi tốt nhất.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card">
+      <h2>2. Hướng dẫn cách chơi</h2>
+      <ol>
+        <li>Nhập <strong>Tên người chơi</strong> và chọn <strong>Thời gian chơi (giây)</strong> mong muốn (mặc định 30 giây).</li>
+        <li>Có thể bấm nút <strong>Đổi màu nền</strong> để thay đổi màu khu vực chơi ngẫu nhiên, hoặc bấm <strong>Người chơi</strong> để xem mã sinh viên.</li>
+        <li>Bấm nút <strong>Bắt đầu</strong> để vào ván chơi.</li>
+        <li>Di chuột và <strong>click thật nhanh</strong> vào hình tròn mục tiêu trước khi nó tự động đổi vị trí. Mỗi cú click trúng được cộng <strong>+1 điểm</strong> và mục tiêu lập tức nhảy sang vị trí mới.</li>
+        <li>Khi đồng hồ đếm ngược về <strong>0</strong>, khu vực chơi sẽ bị khóa toàn bộ thao tác, hiển thị tổng điểm đạt được và tự động cập nhật vào <strong>Top 5 người chơi tốt nhất</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="doc-card">
+      <h2>3. Hệ thống 3 Levels (Bài tập 23b / 26)</h2>
+      <p>
+        Người chơi bắt đầu ở <strong>Level 1</strong>. Khi số điểm trong Level hiện tại đạt
+        <strong>hơn 2/3 số điểm tối đa (max)</strong> của Level đó, trò chơi sẽ tự động chuyển lên Level kế tiếp:
+      </p>
+      <table class="level-table">
+        <thead>
+          <tr>
+            <th>Cấp độ</th>
+            <th>Tốc độ đổi vị trí</th>
+            <th>Kích thước mục tiêu</th>
+            <th>Điểm max của Level</th>
+            <th>Điều kiện lên cấp (&gt; 2/3 max)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Level 1 (Chậm)</strong></td>
+            <td>1.5 giây / lần</td>
+            <td>56px × 56px</td>
+            <td>9 điểm</td>
+            <td>Đạt từ <strong>7 điểm</strong> trở lên (&gt; 6) → lên Level 2</td>
+          </tr>
+          <tr>
+            <td><strong>Level 2 (Trung bình)</strong></td>
+            <td>1.0 giây / lần</td>
+            <td>46px × 46px</td>
+            <td>15 điểm</td>
+            <td>Đạt từ <strong>11 điểm</strong> trở lên (&gt; 10) → lên Level 3</td>
+          </tr>
+          <tr>
+            <td><strong>Level 3 (Nhanh)</strong></td>
+            <td>0.65 giây / lần</td>
+            <td>38px × 38px</td>
+            <td>24 điểm</td>
+            <td>Cấp độ cao nhất (tiếp tục tích điểm đến hết giờ)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 - Hướng dẫn &amp; Mô tả Trò chơi Kiểm Tra Tốc Độ Phản Xạ
+  </footer>
+</body>
+</html>

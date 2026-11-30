@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 26 (23b) - Game kiểm tra tốc độ 3 Levels</title>
+  <link rel="stylesheet" href="bai26.css" />
+</head>
+<body>
+  <nav class="top-nav" aria-label="Menu điều hướng">
+    <a href="../index.html">Trang chủ</a>
+    <a href="../Bai23/bai23.html">Bài tập 23</a>
+    <a href="../Bai23a/bai23a.html">Bài tập 23a</a>
+    <a href="../Bai26/bai26.html" class="active">Bài tập 23b (26)</a>
+    <a href="../huongdan.html">Hướng dẫn</a>
+  </nav>
+
+  <main class="layout">
+    <section class="game-container">
+      <header class="game-header">
+        <h1>Game Kiểm Tra Tốc Độ Phản Xạ (3 Levels)</h1>
+        <p class="subtitle">Đạt hơn 2/3 điểm tối đa của mỗi Level để tự động thăng cấp!</p>
+      </header>
+
+      <section class="toolbar" aria-label="Tùy chọn trò chơi">
+        <div class="input-group">
+          <label for="player-name-input">Tên:</label>
+          <input
+            type="text"
+            id="player-name-input"
+            placeholder="Nhập tên..."
+            maxlength="24"
+            value="Cao Trần Phong"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="duration-input">Giây:</label>
+          <input
+            type="number"
+            id="duration-input"
+            min="5"
+            max="300"
+            value="30"
+          />
+        </div>
+
+        <button id="bg-color-btn" class="btn-secondary" type="button">
+          Đổi màu nền
+        </button>
+
+        <button id="player-btn" class="btn-secondary" type="button">
+          Người chơi
+        </button>
+      </section>
+
+      <div id="player-info" class="player-info hidden" role="status" aria-live="polite">
+        Mã sinh viên: <strong id="student-id"></strong>
+      </div>
+
+      <section class="hud" aria-label="Thông tin trò chơi">
+        <div class="stat-card">
+          <span class="stat-label">Tổng điểm</span>
+          <span id="score" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Cấp độ</span>
+          <span id="level-display" class="stat-value level-badge">Lv 1 · Chậm</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Thời gian</span>
+          <span id="timer" class="stat-value">30s</span>
+        </div>
+
+        <button id="start-btn" class="btn-start" type="button">
+          Bắt đầu
+        </button>
+      </section>
+
+      <section class="level-progress-wrap" aria-label="Tiến độ chuyển Level">
+        <div class="level-progress-meta">
+          <span id="level-progress-text">Tiến độ Level 1: 0 / 9 (Cần &gt; 6 điểm để lên Level 2)</span>
+          <span id="speed-text">Tốc độ: 1.5s / lần</span>
+        </div>
+        <div class="progress-track">
+          <div id="level-progress-bar" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section id="arena" aria-label="Khu vực chơi">
+        <div id="level-toast" class="level-toast hidden"></div>
+
+        <div id="overlay" class="arena-overlay">
+          <div class="overlay-content">
+            <h2 id="overlay-title">Sẵn sàng chinh phục 3 Levels?</h2>
+            <p id="overlay-message">
+              Nhập tên, chọn thời gian và bấm <strong>Bắt đầu</strong>. Đạt hơn <strong>2/3 điểm max</strong> của mỗi Level để lên cấp tốc độ cao hơn!
+            </p>
+            <p id="final-score-box" class="final-score hidden">
+              Tổng điểm đạt được: <span id="final-score">0</span>
+              <small id="final-level-note"></small>
+            </p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <aside class="leaderboard-card" aria-label="Top 5 người chơi tốt nhất">
+      <div class="leaderboard-header">
+        <h2>🏆 Top 5 Người Chơi</h2>
+        <button id="clear-leaderboard-btn" class="btn-clear" type="button" title="Xóa bảng xếp hạng">
+          Xóa BXH
+        </button>
+      </div>
+      <p class="leaderboard-sub">Lưu tự động 5 thành tích cao nhất trên trình duyệt.</p>
+
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Người chơi</th>
+            <th>Điểm</th>
+            <th>Level</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <tr>
+            <td colspan="4" class="empty-row">Chưa có dữ liệu. Hãy chơi ván đầu tiên!</td>
+          </tr>
+        </tbody>
+      </table>
+    </aside>
+  </main>
+
+  <script src="bai26.js"></script>
+</body>
+</html>

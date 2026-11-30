@@ -1,0 +1,495 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 24px 36px;
+  gap: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+}
+
+/* Menu điều hướng nhanh */
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.top-nav a {
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.top-nav a:hover {
+  background: rgba(56, 189, 248, 0.18);
+  color: #ffffff;
+}
+
+.top-nav a.active {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+}
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.game-header {
+  text-align: center;
+}
+
+.game-header h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.subtitle {
+  margin-top: 5px;
+  font-size: 0.92rem;
+  color: #94a3b8;
+}
+
+.toolbar {
+  width: 600px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #1e293b;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.input-group input[type="text"] {
+  width: 132px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.9rem;
+}
+
+.input-group input[type="number"] {
+  width: 66px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.input-group input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  padding: 8px 12px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 9px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #e0f2fe;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(56, 189, 248, 0.25);
+  transform: translateY(-1px);
+}
+
+.player-info {
+  width: 600px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #dcfce7;
+  font-size: 0.93rem;
+  text-align: center;
+}
+
+.player-info strong {
+  color: #4ade80;
+}
+
+.hud {
+  width: 600px;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.stat-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: #1e293b;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.stat-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #94a3b8;
+}
+
+.stat-value {
+  margin-top: 3px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.level-badge {
+  font-size: 1.05rem;
+  color: #fbbf24;
+}
+
+#timer.warning {
+  color: #f87171;
+}
+
+.btn-start {
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+}
+
+.btn-start:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.5);
+}
+
+.btn-start:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Thanh tiến độ Level */
+.level-progress-wrap {
+  width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.level-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #1e293b;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #4ade80);
+  transition: width 0.2s ease;
+}
+
+/* Khu vực chơi 600x400 */
+#arena {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  border-radius: 16px;
+  border: 2px solid #38bdf8;
+  overflow: hidden;
+  user-select: none;
+  background-color: #0b1120;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.55);
+  transition: background-color 0.25s ease;
+}
+
+#arena.locked {
+  cursor: not-allowed;
+}
+
+.target {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fda4af, #f43f5e 60%, #be123c 100%);
+  border: 3px solid #ffe4e6;
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.85);
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.target.lv2 {
+  background: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b 60%, #b45309 100%);
+  border-color: #fef3c7;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.85);
+}
+
+.target.lv3 {
+  background: radial-gradient(circle at 30% 30%, #d8b4fe, #a855f7 60%, #6b21a8 100%);
+  border-color: #f3e8ff;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.9);
+}
+
+.target:hover {
+  transform: scale(1.08);
+}
+
+.target:active {
+  transform: scale(0.9);
+}
+
+.hit-effect {
+  position: absolute;
+  pointer-events: none;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4ade80;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  animation: floatUp 0.45s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -28px) scale(1.2);
+  }
+}
+
+/* Thông báo lên Level */
+.level-toast {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid #fbbf24;
+  color: #fde68a;
+  font-size: 0.92rem;
+  font-weight: 700;
+  z-index: 8;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.arena-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(3px);
+  z-index: 10;
+  padding: 24px;
+  text-align: center;
+}
+
+.overlay-content {
+  max-width: 440px;
+}
+
+.overlay-content h2 {
+  font-size: 1.5rem;
+  color: #f8fafc;
+  margin-bottom: 10px;
+}
+
+.overlay-content p {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.final-score {
+  margin-top: 16px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  font-size: 1.12rem;
+  color: #e0f2fe;
+}
+
+.final-score span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.final-score small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.86rem;
+  color: #94a3b8;
+}
+
+/* Bảng xếp hạng Top 5 */
+.leaderboard-card {
+  width: 320px;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.leaderboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.leaderboard-header h2 {
+  font-size: 1.2rem;
+  color: #fbbf24;
+}
+
+.btn-clear {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.12);
+  color: #fecaca;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-clear:hover {
+  background: rgba(248, 113, 113, 0.25);
+}
+
+.leaderboard-sub {
+  margin: 6px 0 14px;
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 9px 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 0.88rem;
+}
+
+.leaderboard-table th {
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.leaderboard-table td:first-child {
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.leaderboard-table td:nth-child(3) {
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.empty-row {
+  text-align: center !important;
+  color: #64748b !important;
+  font-weight: 400 !important;
+  padding: 18px 8px !important;
+}
+
+.hidden {
+  display: none !important;
+}
